@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dash-body">
+    <div class="dash-top">
+        <b>📚 SMART LIBRARY</b>
+        <div>
+            <a href="{{ url_for('home') }}" title="Home">🏠</a>
+            <a href="{{ url_for('logout') }}" title="Logout">⏻</a>
+        </div>
+    </div>
+
+    <div class="dash-subbar">Dashboard</div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for c, m in messages %}
+    <div class="flash {{ c }}" style="margin: 14px 18px 0;">{{ m }}</div>
+    {% endfor %}
+    {% endwith %}
+
+    <div class="hello-banner">
+        <div class="avatar-circle">👤</div>
+        <div>
+            <small>{{ greeting }},</small>
+            <h2>{{ username }}</h2>
+            <span class="pill-badge">Borrowed now: {{ borrowed_count }}</span>
+            <span class="pill-badge">Total books: {{ total_books }}</span>
+        </div>
+    </div>
+
+    <div class="dash-panel">
+        <h3>Quick Actions</h3>
+        <div class="quick-grid">
+            <a class="quick-tile" href="{{ url_for('home') }}">
+                <div class="tile-ico" style="background:#e0f2fe;">📖</div>
+                Browse Books
+            </a>
+            <a class="quick-tile" href="{{ url_for('home') }}#search-box">
+                <div class="tile-ico" style="background:#fef3c7;">🔍</div>
+                Search Books
+            </a>
+            <a class="quick-tile" href="{{ url_for('borrow_list') }}">
+                <div class="tile-ico" style="background:#dcfce7;">📋</div>
+                My Borrow List
+            </a>
+            <a class="quick-tile" href="{{ url_for('borrow_list') }}">
+                <div class="tile-ico" style="background:#fee2e2;">↩️</div>
+                Return Books
+            </a>
+            <a class="quick-tile" href="{{ url_for('admin') }}">
+                <div class="tile-ico" style="background:#e0e7ff;">➕</div>
+                Add Book
+            </a>
+            <a class="quick-tile" href="{{ url_for('admin') }}">
+                <div class="tile-ico" style="background:#fce7f3;">🔑</div>
+                Admin Panel
+            </a>
+            <a class="quick-tile" href="{{ url_for('register') }}">
+                <div class="tile-ico" style="background:#ccfbf1;">👥</div>
+                Add User
+            </a>
+            <a class="quick-tile" href="{{ url_for('logout') }}">
+                <div class="tile-ico" style="background:#f3f4f6;">🚪</div>
+                Logout
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>

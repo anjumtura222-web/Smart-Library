@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="auth-body">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+    <div class="blob b5"></div>
+    <div class="blob b6"></div>
+
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <div class="brand">
+                <div class="logo">📚</div>
+                <h2>SMART LIBRARY</h2>
+            </div>
+
+            <h1 class="auth-title">Create User Account</h1>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('register') }}">
+                <label for="username">User ID</label>
+                <input type="text" id="username" name="username" placeholder="Choose User ID" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password (min 4 chars)" required>
+
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password"
+                    required>
+
+                <button type="submit" class="btn-primary">Register User</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="{{ url_for('login') }}">Already have an account? Login</a>
+                <a href="{{ url_for('home') }}">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

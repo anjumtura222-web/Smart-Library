@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Smart Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main class="page-wrap" style="max-width: 560px; padding-top: 32px;">
+        <section class="section-card">
+            <div style="margin-bottom: 14px;">
+                <a href="{{ url_for('home') }}" style="color:#1d4ed8; text-decoration:none; font-weight:bold;">← Back to
+                    Home</a>
+            </div>
+
+            <h2>🔑 ADMIN PANEL</h2>
+            <h3 style="margin-top: 12px;">Add New Book</h3>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('add_book') }}">
+                <label for="title">Book Title:</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Clean Code" required>
+
+                <label for="author">Author:</label>
+                <input type="text" id="author" name="author" placeholder="e.g. Robert C. Martin" required>
+
+                <label for="category">Category:</label>
+                <input type="text" id="category" name="category" placeholder="e.g. Programming">
+
+                <button type="submit" class="btn-primary">Add Book to Database</button>
+            </form>
+        </section>
+
+        <section class="section-card">
+            <h3>Add Study Note / Previous Question</h3>
+
+            <form method="POST" action="{{ url_for('add_resource') }}" enctype="multipart/form-data">
+                <label for="resource_type">Type:</label>
+                <select id="resource_type" name="resource_type">
+                    <option value="note">Study Note</option>
+                    <option value="question">Previous Question</option>
+                </select>
+
+                <label for="res_title">Title:</label>
+                <input type="text" id="res_title" name="title" placeholder="e.g. Operating Systems - Chapter 2 Notes"
+                    required>
+
+                <label for="res_content">Details / Summary:</label>
+                <textarea id="res_content" name="content" rows="4"
+                    placeholder="Write note summary or exam question details..."></textarea>
+
+                <label for="resource_file">Upload File (PDF, TXT, DOC, DOCX, Image - Optional):</label>
+                <input type="file" id="resource_file" name="resource_file">
+
+                <button type="submit" class="btn-primary">Add Resource to Database</button>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow List - Smart Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="hero-header">
+        <h1>My Borrow List</h1>
+        <p>Logged in as: {{ session.get('username') }}</p>
+        <div class="top-actions">
+            <a class="badge-btn btn-blue" href="{{ url_for('home') }}">Home</a>
+            <a class="badge-btn btn-teal" href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a class="badge-btn btn-red" href="{{ url_for('admin') }}">Admin Panel</a>
+            <a class="badge-btn btn-red" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        <section class="section-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Borrowed Date</th>
+                        <th>Returned Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in records %}
+                    <tr>
+                        <td>{{ item['title'] }}</td>
+                        <td>{{ item['author'] }}</td>
+                        <td>{{ item['category'] }}</td>
+                        <td>{{ item['borrow_date'] }}</td>
+                        <td>{{ item['return_date'] or '-' }}</td>
+                        <td>{{ item['borrow_status'] }}</td>
+                        <td>
+                            {% if item['borrow_status'] == 'Borrowed' %}
+                            <form method="POST" action="{{ url_for('return_book', borrow_id=item['borrow_id']) }}"
+                                style="display:inline;">
+                                <button type="submit" class="btn-return">Return</button>
+                            </form>
+                            {% else %}
+                            <span>Returned</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" style="text-align: center;">You have not borrowed any books yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+
+</html>

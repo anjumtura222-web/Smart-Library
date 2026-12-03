@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="hero-header">
+        <h1>📚 Smart Library</h1>
+        <p>Library &amp; Study Resource Management System</p>
+        <div class="top-actions">
+            <a class="badge-btn btn-red" href="{{ url_for('admin') }}">🔑 Admin Panel</a>
+            {% if session.get('user_id') %}
+            <a class="badge-btn btn-blue" href="{{ url_for('dashboard') }}">Dashboard ({{ session.get('username')
+                }})</a>
+            <a class="badge-btn btn-teal" href="{{ url_for('borrow_list') }}">My Borrow List</a>
+            <a class="badge-btn btn-red" href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+            <a class="badge-btn btn-blue" href="{{ url_for('login') }}">User Login</a>
+            <a class="badge-btn btn-teal" href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        <section class="section-card">
+            <h2>Welcome, Student!</h2>
+            <p class="muted">Find books and study materials in one place.</p>
+        </section>
+
+        <section class="section-card" id="search-box">
+            <h3>🔍 Search Books</h3>
+            <form method="GET" action="{{ url_for('home') }}">
+                <input type="text" name="q" value="{{ search_query }}" placeholder="Enter book title or author">
+            </form>
+
+            {% for book in books %}
+            <div class="book-row">
+                <div>
+                    <p class="book-title">{{ book['title'] }}</p>
+                    <p class="book-meta">Author: {{ book['author'] }} · Category: {{ book['category'] }}</p>
+                    {% if book['status'] == 'Available' %}
+                    <p class="status-available">Status: Available</p>
+                    {% else %}
+                    <p class="status-borrowed">Status: {{ book['status'] }}</p>
+                    {% endif %}
+                </div>
+
+                <form method="POST" action="{{ url_for('borrow_book', book_id=book['id']) }}">
+                    <button type="submit" class="btn-borrow" {% if book['status'] !='Available' %}disabled{% endif %}>
+                        Borrow
+                    </button>
+                </form>
+            </div>
+            {% else %}
+            <p class="muted" style="margin-top: 14px;">No matching books found.</p>
+            {% endfor %}
+        </section>
+
+        <section class="section-card" id="notes">
+            <h3>📝 Study Notes</h3>
+            {% for n in notes %}
+            <div class="res-item">
+                {{ n['title'] }} -
+                <a href="{{ url_for('view_resource', res_id=n['id']) }}">{{ n['link_label'] }}</a>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section class="section-card" id="questions">
+            <h3>📄 Previous Questions</h3>
+            {% for q_item in questions %}
+            <div class="res-item">
+                {{ q_item['title'] }} -
+                <a href="{{ url_for('view_resource', res_id=q_item['id']) }}">{{ q_item['link_label'] }}</a>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section class="section-card" id="history">
+            <h3>📚 Borrowing History &amp; My Books</h3>
+            {% if not session.get('user_id') %}
+            <p class="muted">Please <a href="{{ url_for('login') }}">login</a> to view your borrowing history.</p>
+            {% elif history %}
+            {% for item in history %}
+            <div class="res-item">
+                <strong>{{ item['title'] }}</strong> ({{ item['author'] }}) —
+                <span>{{ item['status'] }}</span> on {{ item['borrow_date'] }}
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="muted">No books borrowed yet.</p>
+            {% endif %}
+        </section>
+
+        <div class="footer-note">Smart Library · University Project</div>
+    </main>
+</body>
+
+</html>

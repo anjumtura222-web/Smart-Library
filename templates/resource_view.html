@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resource['title'] }} - Smart Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="hero-header">
+        <h1>{{ '📝 Study Note' if resource['resource_type'] == 'note' else '📄 Previous Question' }}</h1>
+        <p>Smart Library Study Resource</p>
+        <div class="top-actions">
+            <a class="badge-btn btn-blue" href="{{ url_for('home') }}">← Back to Home</a>
+            {% if session.get('user_id') %}
+            <a class="badge-btn btn-teal" href="{{ url_for('dashboard') }}">Dashboard</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        <section class="section-card">
+            <h2>{{ resource['title'] }}</h2>
+            <p class="muted" style="white-space: pre-line; margin-top: 12px;">
+                {{ resource['content'] or 'No detailed text available for this resource yet.' }}
+            </p>
+
+            {% if resource['file_name'] %}
+            <div style="margin-top: 18px;">
+                <a class="badge-btn btn-teal"
+                    href="{{ url_for('download_resource_file', filename=resource['file_name']) }}" target="_blank">
+                    Open / Download File ({{ resource['file_name'] }})
+                </a>
+            </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+
+</html>
